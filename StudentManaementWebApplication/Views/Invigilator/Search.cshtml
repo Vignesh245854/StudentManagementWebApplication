@@ -1,0 +1,130 @@
+﻿@model StudentManaementWebApplication.Models.Student
+
+@{
+    ViewData["Title"] = "Search Student";
+}
+
+<style>
+    body {
+        background-color: #f2f2f2; 
+    }
+
+    .main-card {
+        background-color: #e0e0e0; 
+        padding: 25px;
+        border-radius: 8px;
+    }
+
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+    }
+
+        .btn-blue:hover {
+            background-color: #0b5ed7;
+            color: white;
+        }
+</style>
+
+<div class="container mt-5">
+
+    <div class="main-card shadow-sm">
+
+        <h2 class="text-center mb-4">Search Student</h2>
+
+        <!-- Search Form -->
+        <form method="get" asp-action="Search">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <input type="number" name="rollNo" class="form-control"
+                           placeholder="Enter Roll Number" required />
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-blue w-100">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        @if (Model != null)
+        {
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-light border mt-3">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <div class="card mt-3 shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="mb-3">Edit Student Details</h5>
+
+                    <!-- UPDATE MARKS -->
+                    <form asp-action="UpdateMarks" method="post"
+                          onsubmit="return confirm('Are you sure you want to update marks?');">
+
+                        <input type="hidden" asp-for="RollnNumber" />
+
+                        <div class="mb-2">
+                            <label>Maths</label>
+                            <input asp-for="maths" type="number" min="1" max="100" class="form-control" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label>Physics</label>
+                            <input asp-for="physics" type="number" min="1" max="100" class="form-control" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label>Chemistry</label>
+                            <input asp-for="chemistry" type="number" min="1" max="100" class="form-control" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label>English</label>
+                            <input asp-for="english" type="number" min="1" max="100" class="form-control" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label>Programming</label>
+                            <input asp-for="programming" type="number" min="1" max="100" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-blue mt-3">
+                            Update Marks
+                        </button>
+                    </form>
+
+                    <hr />
+
+                    <!-- ENABLE / DISABLE -->
+                    @if (Model.is_active)
+                    {
+                        <form asp-action="Disable" method="post"
+                              onsubmit="return confirm('Are you sure you want to disable this student?');">
+                            <input type="hidden" name="rollNo" value="@Model.RollnNumber" />
+                            <button type="submit" class="btn btn-blue">
+                                Disable Student
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="Enable" method="post"
+                              onsubmit="return confirm('Are you sure you want to enable this student?');">
+                            <input type="hidden" name="rollNo" value="@Model.RollnNumber" />
+                            <button type="submit" class="btn btn-blue">
+                                Enable Student
+                            </button>
+                        </form>
+                    }
+
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

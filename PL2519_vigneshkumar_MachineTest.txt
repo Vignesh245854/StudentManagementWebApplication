@@ -1,0 +1,52 @@
+Student Management System:
+---------------------------
+
+Development steps:
+-------------------
+
+1.Requirements:
+	*analyze e workflow needed and design the database required for the project.
+	*Database Design:
+		Users:
+			user id;
+			Password;
+			
+			Password;
+			role;
+			roll number;
+
+		Student:
+			id:
+			roll number,
+			maths,
+			physics,
+			chemistry,
+			English,
+			programming
+			
+	*Creating stored Procedure for crud Operations as.
+		Adding Students;
+		Delete Students(is active(disabling));
+		update marks of students by given roll numbers.
+		display the marks of the students for all subject (1-100);
+
+2.Database Creation
+	1.USER Table:  which holds user id,username,password,role.
+	2.Students:  Id,RollNumber,subjects(maths,physic,chemisty,English,programming),is active for disable or enable the student.
+		
+
+3.Create stored procedures:
+	1.Create stored procedure for inserting students.
+	2.creatin stored procedure for search student with roll no.
+	3.creating stored procedure for updating marks with student roll no.
+	4.creating stored procedure for displaying students.	
+
+4.Development Phase:
+	1.Create the Asp. Net  project .
+	2.edit upsetting's to configure for connecting the database.
+	3.try to check weather the front end connection works on the backend.
+	4.Before that get NuGet packages as sqlserver,sqlclient.
+
+5.create modals and repository for the required modals.
+6.In view create dashboard for teacher and student to navigate to there respective pages.
+7.create controller for student and invigilator.

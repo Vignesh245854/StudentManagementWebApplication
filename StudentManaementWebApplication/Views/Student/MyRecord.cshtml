@@ -1,0 +1,89 @@
+﻿@model StudentManaementWebApplication.Models.Student
+
+@{
+    ViewData["Title"] = "My Record";
+}
+
+<style>
+    body {
+        background-color: #f2f2f2; /* light ash background */
+    }
+
+    .main-card {
+        background-color: #e0e0e0; /* ash card */
+        border-radius: 8px;
+        padding: 20px;
+    }
+
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+    }
+
+        .btn-blue:hover {
+            background-color: #0b5ed7;
+            color: white;
+        }
+
+    table th {
+        width: 40%;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <div class="main-card shadow-sm">
+
+        <h4 class="text-center mb-4">My Academic Record</h4>
+
+        @if (Model != null)
+        {
+            <table class="table table-bordered bg-white">
+                <tr>
+                    <th>Roll Number</th>
+                    <td>@Model.RollnNumber</td>
+                </tr>
+                <tr>
+                    <th>Name</th>
+                    <td>@Model.name</td>
+                </tr>
+                <tr>
+                    <th>Maths</th>
+                    <td>@Model.maths</td>
+                </tr>
+                <tr>
+                    <th>Physics</th>
+                    <td>@Model.physics</td>
+                </tr>
+                <tr>
+                    <th>Chemistry</th>
+                    <td>@Model.chemistry</td>
+                </tr>
+                <tr>
+                    <th>English</th>
+                    <td>@Model.english</td>
+                </tr>
+                <tr>
+                    <th>Programming</th>
+                    <td>@Model.programming</td>
+                </tr>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-light border">
+                No record found.
+            </div>
+        }
+
+        <div class="text-end mt-3">
+            <a asp-controller="Account" asp-action="Logout"
+               class="btn btn-blue">
+                Logout
+            </a>
+        </div>
+
+    </div>
+
+</div>

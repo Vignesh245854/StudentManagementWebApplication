@@ -1,0 +1,45 @@
+﻿@model IEnumerable<StudentManaementWebApplication.Models.Student>
+
+@{
+    ViewData["Title"] = "All Students";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary mb-3">Student Records</h2>
+
+    <table class="table table-bordered table-striped shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Maths</th>
+                <th>Physics</th>
+                <th>Chemistry</th>
+                <th>English</th>
+                <th>Programming</th>
+                <th>Status</th>
+                <th>Username</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.RollnNumber</td>
+                    <td>@s.name</td>
+                    <td>@s.maths</td>
+                    <td>@s.physics</td>
+                    <td>@s.chemistry</td>
+                    <td>@s.english</td>
+                    <td>@s.programming</td>
+                    <td>
+                        @(s.is_active ? "Active" : "Inactive")
+                    </td>
+                    <td>@s.username</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

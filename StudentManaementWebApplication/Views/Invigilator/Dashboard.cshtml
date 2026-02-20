@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Invigilator Dashboard";
+}
+
+<style>
+    body {
+        background-color: #f2f2f2; 
+    }
+
+    .dashboard-container {
+        background-color: #e0e0e0; 
+        padding: 30px;
+        border-radius: 8px;
+    }
+
+    .btn-blue {
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+    }
+
+        .btn-blue:hover {
+            background-color: #0b5ed7;
+            color: white;
+        }
+</style>
+<!--cotainer for -->
+<div class="container mt-5">
+    <div class="dashboard-container shadow-sm">
+
+        <h2 class="mb-4 text-center">Invigilator Dashboard</h2>
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <a asp-controller="Invigilator" asp-action="DisplayStudents"
+                   class="btn btn-blue w-100 mb-3">
+                    Display All Students
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="Invigilator" asp-action="Create"
+                   class="btn btn-blue w-100 mb-3">
+                    Add New Student
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="Invigilator" asp-action="Search"
+                   class="btn btn-blue w-100 mb-3">
+                    Search Student
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="Account" asp-action="Logout"
+                   class="btn btn-blue w-100 mb-3">
+                    Logout
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>

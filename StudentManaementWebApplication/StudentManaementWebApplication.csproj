@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" />
+    <PackageReference Include="Microsoft.SqlServer.Server" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ClassLibraryDBConnection">
+      <HintPath>..\..\..\..\..\..\Vigneshkumar\Class\source\repos\ClassLibraryDBConnection\ClassLibraryDBConnection\bin\Debug\net8.0\ClassLibraryDBConnection.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

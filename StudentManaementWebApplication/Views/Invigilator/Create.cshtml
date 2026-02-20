@@ -1,0 +1,99 @@
+﻿@model StudentManaementWebApplication.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="container mt-4">
+    <h2 class="text-success">Add New Student</h2>
+
+    <form method="post">
+
+        <!-- Roll Number -->
+        <div class="mb-3">
+            <label>Roll Number</label>
+            <input asp-for="RollnNumber"
+                   type="number"
+                   min="1"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label>Password</label>
+            <input type="password"
+                   name="StudentPassword"
+                   class="form-control"
+                   minlength="4"
+                   required />
+        </div>
+
+        <!-- Name -->
+        <div class="mb-3">
+            <label>Name</label>
+            <input asp-for="name"
+                   type="text"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- Maths -->
+        <div class="mb-3">
+            <label>Maths (1-100)</label>
+            <input asp-for="maths"
+                   type="number"
+                   min="1"
+                   max="100"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- Physics -->
+        <div class="mb-3">
+            <label>Physics (1-100)</label>
+            <input asp-for="physics"
+                   type="number"
+                   min="1"
+                   max="100"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- Chemistry -->
+        <div class="mb-3">
+            <label>Chemistry (1-100)</label>
+            <input asp-for="chemistry"
+                   type="number"
+                   min="1"
+                   max="100"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- English -->
+        <div class="mb-3">
+            <label>English (1-100)</label>
+            <input asp-for="english"
+                   type="number"
+                   min="1"
+                   max="100"
+                   class="form-control"
+                   required />
+        </div>
+
+        <!-- Programming -->
+        <div class="mb-3">
+            <label>Programming (1-100)</label>
+            <input asp-for="programming"
+                   type="number"
+                   min="1"
+                   max="100"
+                   class="form-control"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+
+    </form>
+</div>
